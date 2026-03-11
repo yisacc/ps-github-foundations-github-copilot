@@ -205,4 +205,23 @@ describe('Arithmetic', function () {
                 });
         });
     });
+
+    describe('Power / exponential', function () {
+        it('raises a base to an exponent', function (done) {
+            request.get('/arithmetic?operation=power&operand1=3&operand2=2')
+                .expect(200)
+                .end(function (err, res) {
+                    expect(res.body).to.eql({ result: 9 });
+                    done();
+                });
+        });
+        it('handles zero exponent', function (done) {
+            request.get('/arithmetic?operation=power&operand1=5&operand2=0')
+                .expect(200)
+                .end(function (err, res) {
+                    expect(res.body).to.eql({ result: 1 });
+                    done();
+                });
+        });
+    });
 });
